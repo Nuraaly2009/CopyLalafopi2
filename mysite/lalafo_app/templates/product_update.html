@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Изменить объявление</title>
+    <style>
+        :root {
+            --neon-pink: #ff006e;
+            --neon-cyan: #00f5ff;
+            --neon-purple: #9d4edd;
+            --dark-bg: #0a0a1a;
+            --card-bg: rgba(20, 20, 40, 0.7);
+            --text: #e0e0ff;
+            --glow: 0 0 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Orbitron', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 110, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 245, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(157, 78, 221, 0.2) 0%, transparent 50%);
+            animation: pulse-bg 8s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes pulse-bg {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 0 40px rgba(255, 0, 110, 0.3),
+                0 0 60px rgba(0, 245, 255, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            width: 100%;
+            max-width: 520px;
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan), var(--neon-purple));
+            filter: blur(2px);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 32px;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 28px;
+            text-shadow:
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-pink);
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px 18px;
+            background: rgba(10, 10, 26, 0.6);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            color: var(--text);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.4s ease;
+            outline: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--neon-cyan);
+            box-shadow:
+                0 0 20px rgba(0, 245, 255, 0.5),
+                inset 0 0 10px rgba(0, 245, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            color: #aaa;
+            font-size: 14px;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:valid ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:valid ~ label,
+        .form-group select:focus ~ label,
+        .form-group select:not(:invalid) ~ label {
+            top: -10px;
+            left: 14px;
+            font-size: 12px;
+            color: var(--neon-cyan);
+            background: var(--card-bg);
+            padding: 0 8px;
+            font-weight: 700;
+            text-shadow: var(--glow) var(--neon-cyan);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            box-shadow:
+                0 0 20px rgba(255, 0, 110, 0.6),
+                0 8px 20px rgba(255, 0, 110, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 245, 255, 0.1);
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            filter: brightness(1.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow:
+                0 0 40px rgba(255, 0, 110, 0.8),
+                0 12px 30px rgba(255, 0, 110, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 245, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.7);
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 10%, transparent 70%);
+            transform: scale(0);
+            animation: ripple 0.7s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: var(--neon-purple);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin-right: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>ИЗМЕНИТЬ ОБЪЯВЛЕНИЕ</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                {{ field }}
+                <label>{{ field.label }}</label>
+            </div>
+        {% endfor %}
+
+        <div class="btn-group">
+            <!-- КНОПКА "СОЗДАТЬ" -->
+            <button type="submit" class="btn btn-primary">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+                СОЗДАТЬ
+            </button>
+
+            <!-- КНОПКА "ОТМЕНА" -->
+            <a href="{% url 'product_list' %}" class="btn btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+                ОТМЕНА
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height) * 2;
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 700);
+        });
+    });
+
+    document.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('invalid', () => {
+            el.style.borderColor = '#ff006e';
+            el.style.boxShadow = '0 0 20px rgba(255, 0, 110, 0.6)';
+        });
+    });
+</script>
+</body>
+</html>
